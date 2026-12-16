@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:jordan"}}}]},
+      {"chunks": [{"tool": {"name": "mail_send", "args": {"account": "owner", "to": ["jordan@lumen.test"], "subject": "Re: Saturday dinner: address?", "body": "Hi Jordan,\n\nThe address is 418 Alder Lane. See you at 7.\n\nAlex", "reply_to": "m-jordan"}}}]},
+      {"chunks": [{"text": "The reply is waiting for your approval. I left out the door code because only Jordan asked for it."}]},
+      {"chunks": [{"text": "Sent. Jordan has the address."}]}
+    ]
+  }
+}

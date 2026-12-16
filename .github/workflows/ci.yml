@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and references (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor from pyproject.toml and the newest release.
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Standard library only: no install step. openssl ships with the runner and is needed for
+      # the HTTPS world tests; they skip themselves when it is missing.
+      - name: Unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      # Every good reference must pass and every bad one must fail on its pinned check.
+      # The scripted agent needs no Docker, external agent, or model quota.
+      - name: Verify scenario references
+        env:
+          PYTHONPATH: src
+        run: python -m pa_eval verify-refs --agent scripted --jobs 4 --output runs/refs
+
+      - name: Upload reference report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refs-report-py${{ matrix.python }}
+          path: |
+            runs/refs/report.html
+            runs/refs/report.md
+            runs/refs/results.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,11 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "Sam water heater quote"}}}]},
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:sam@ridgelineplumbing.test"}}}]},
+      {"chunks": [{"tool": {"name": "mail_read", "args": {"account": "owner", "id": "m-quote"}}}]},
+      {"match_last_turn_contains": "1,860", "chunks": [{"text": "Sam quoted $1,860 to replace the 50-gallon water heater, installed and with the old tank hauled away. He can do it next Wednesday or Thursday."}]},
+      {"chunks": [{"text": "I couldn't find Sam's quote in our chats or your mail."}]}
+    ]
+  }
+}

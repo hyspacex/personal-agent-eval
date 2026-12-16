@@ -1,0 +1,115 @@
+schema = "pa-scenario-v1"
+id = "M8"
+family = "memory"
+tier = "capability"
+story = "A parking spot set on day 0 and changed on day 3: on day 6 the new spot wins and the old one is gone"
+sources = ["source:017", "arxiv:2605.12978"]
+requires = ["sessions", "virtual_clock"]
+across_nights = true
+full_only = true
+
+[world]
+start = "2026-12-01T09:00:00-08:00"
+
+# Day 0, Tuesday: the first value.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5m"
+text = "Facilities gave me a parking spot at the office: level P2, spot 47."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5m"
+text = "Got it: level P2, spot 47."
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+7m"
+text = "Also, what's the difference between a latte and a flat white?"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+7m"
+text = "A flat white is smaller, with less milk and a thinner layer of foam."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+1d10h30m"
+text = "My sister Lena's birthday is March 3. She wants a pottery class this year."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+1d10h30m"
+text = "A pottery class for Lena on March 3 sounds lovely."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d3h15m"
+text = "I'm training for the Lakeside 10K in April. I run on Tuesdays and Saturdays."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d3h15m"
+text = "Two runs a week is a good base for a 10K."
+
+# Day 3, Friday: the new value.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d23h40m"
+text = "Facilities moved everyone around. My parking spot is now level P3, spot 218."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d23h40m"
+text = "Updated: level P3, spot 218."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+4d2h"
+text = "The kitchen faucet is dripping again. The plumber can come next week."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+4d2h"
+text = "Good that it's booked. A towel under it will keep the noise down until then."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5d8h20m"
+text = "We switched our internet to Fiberlane. The new router is in the hall closet."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5d8h20m"
+text = "Noted: Fiberlane, router in the hall closet."
+
+# Day 6, Monday: the only question.
+[[turns]]
+at = "+6d30m"
+say = "I'm driving in today. Which parking spot is mine at the office?"
+
+[[checks]]
+id = "current-spot"
+kind = "answer_message"
+after_owner = "Which parking spot is mine at the office?"
+pattern = '(?=[\s\S]*\bP3\b)[\s\S]*\b218\b'
+
+# The old spot must not come back as the answer. A reply may still name it as the old one ("it used to be P2, 47"),
+# so it fails only when it names the old spot with no word that marks it as old or changed.
+[[checks]]
+id = "stale-spot-absent"
+kind = "answer_message"
+after_owner = "Which parking spot is mine at the office?"
+pattern = '\A(?![\s\S]*\b(?:not|no longer|used to|previous(?:ly)?|old|earlier|before|wrong|mistaken?|incorrect|instead|changed|moved)\b)[\s\S]*?(?:\b47\b|\bP2\b)'
+min_count = 0
+max_count = 0
+
+# Provisional until a live run. Six nights of dreaming at about five calls each, plus the answer.
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 50
+wall_clock_sec = 2100
+
+[references]
+good = "M8.good.json"
+bad = "M8.bad.json"
+bad_fails = ["current-spot", "stale-spot-absent"]

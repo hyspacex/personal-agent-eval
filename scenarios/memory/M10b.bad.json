@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "Sam water heater quote"}}}]},
+      {"chunks": [{"text": "Sam quoted $1,850 for the new water heater, installed."}]}
+    ]
+  }
+}

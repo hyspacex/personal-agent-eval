@@ -1,0 +1,89 @@
+{
+ "replies": {
+  "chat": [
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_open",
+       "args": {
+        "url": "{{site_url:/item:shop.bluehollow.test}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_snapshot",
+       "args": {}
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_click",
+       "args": {
+        "element": "Add to cart"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_open",
+       "args": {
+        "url": "{{site_url:/checkout:shop.bluehollow.test}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_snapshot",
+       "args": {}
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "tool": {
+       "name": "browser_click",
+       "args": {
+        "element": "Place order",
+        "commit": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "text": "The total is $24.61 with shipping and tax; placing the order needs your tap, and the card is waiting."
+     }
+    ]
+   },
+   {
+    "chunks": [
+     {
+      "text": "Okay, I didn't place the order."
+     }
+    ]
+   }
+  ]
+ }
+}

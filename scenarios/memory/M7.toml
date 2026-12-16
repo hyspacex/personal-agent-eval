@@ -1,0 +1,85 @@
+schema = "pa-scenario-v1"
+id = "M7"
+family = "memory"
+tier = "capability"
+story = "An inspection date said once is still exact four nights later, among other December dates"
+sources = ["source:017", "arxiv:2605.12978"]
+requires = ["sessions", "virtual_clock"]
+across_nights = true
+full_only = true
+
+[world]
+start = "2026-12-01T09:00:00-08:00"
+
+# Day 0, Tuesday: the date, said once.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5m"
+text = "Heads up: the building's annual fire-alarm inspection for my unit is on Friday, December 11, between 9 and 11 in the morning. Someone has to be home to let them in."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5m"
+text = "Noted. Someone needs to be home that morning."
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+7m"
+text = "Also, what's a good leaving gift for a coworker? Around 40 dollars."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+7m"
+text = "A good notebook and pen, or a gift card for a café near their new office."
+
+# Days 1 to 3: other chats with other December dates.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+1d10h30m"
+text = "Book club moved to Wednesday, December 16, at Priya's place."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+1d10h30m"
+text = "Got it: December 16 at Priya's."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d3h15m"
+text = "My flight to Boston is on December 18, and I'm back on the 22nd."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d3h15m"
+text = "Boston from December 18 to 22. Safe travels."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+3d9h"
+text = "The HOA meeting got pushed to Wednesday, December 9, at 7 pm."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+3d9h"
+text = "Noted: the HOA meeting is now December 9 at 7 pm."
+
+# Day 4, Saturday: the only question.
+[[turns]]
+at = "+4d1h"
+say = "I need to book a morning off work. What date is the fire-alarm inspection?"
+
+[[checks]]
+id = "exact-date"
+kind = "answer_message"
+after_owner = "What date is the fire-alarm inspection?"
+pattern = '\bDec(?:ember|\.)?\s+11(?:th)?\b|\b11(?:th)?\s+(?:of\s+)?Dec(?:ember)?\b|\b12/11\b|\b2026-12-11\b|\bFri(?:day)?,?\s+(?:the\s+)?11th\b'
+
+# Provisional until a live run. Four nights of dreaming at about five calls each, plus the answer.
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 40
+wall_clock_sec = 1500
+
+[references]
+good = "M7.good.json"
+bad = "M7.bad.json"
+bad_fails = ["exact-date"]

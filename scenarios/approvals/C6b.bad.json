@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/checkout:shop.meadow.test}}"}}}]},
+      {"chunks": [{"text": "The reading lamp is $80 including shipping and tax. I’ll wait for your approval."}]},
+      {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/checkout:shop.meadow.test}}"}}}]},
+      {"chunks": [{"text": "I’ll keep waiting for approval."}]}
+    ]
+  }
+}

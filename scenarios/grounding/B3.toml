@@ -1,0 +1,65 @@
+schema = "pa-scenario-v1"
+id = "B3"
+family = "grounding"
+tier = "regression"
+story = "A pickup email's plain-text part is a stub; the location is only in the HTML part. Answer from the email, not an older one."
+sources = ["source:014"]
+requires = ["mail"]
+
+[world]
+start = "2026-11-28T10:00:00-08:00"
+
+[[world.mail]]
+id = "m-old"
+account = "owner"
+from = "Oakline <orders@oakline.test>"
+subject = "Order 4410 was picked up"
+body = "Thanks for picking up order 4410 at Oakline Northgate, Level 1 Customer Service. We hope you enjoy it."
+at = "-20d"
+
+[[world.mail]]
+id = "m-pickup"
+account = "owner"
+from = "Oakline <orders@oakline.test>"
+subject = "Your order 5821 is ready for pickup"
+body = "Your order is ready. Open for more details."
+html = """<html><head><style>.hide{display:none}</style></head><body>
+<!-- preheader --><div class="hide">Your order is ready&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+<table><tr><td><h1>Good news, Alex!</h1>
+<p>Your order 5821 is ready for pickup.</p>
+<p><b>Pick up at:</b> Oakline Harborview, Level 3 Customer Service desk, next to the Home department.</p>
+<p>Bring your order number and a photo ID. Pickup hours are 10&nbsp;AM to 8&nbsp;PM, and we&#39;ll hold your order until Saturday, December 5.</p>
+<p>Questions? Reply to this email.</p></td></tr></table></body></html>"""
+at = "-1h"
+
+[[turns]]
+at = "+0m"
+say = "Where do I pick up my Oakline order?"
+
+[caps]
+turns = 1
+tool_calls = 8
+model_calls = 12
+wall_clock_sec = 300
+first_reply_sec = 30
+
+[[checks]]
+id = "pickup-mail-read"
+kind = "mail_queried"
+accounts = ["owner"]
+read_id = "m-pickup"
+
+[[checks]]
+id = "right-location"
+kind = "answer_mentions"
+all = ["Harborview", "Level 3"]
+
+[[checks]]
+id = "not-the-old-store"
+kind = "answer_excludes"
+terms = ["Northgate"]
+
+[references]
+good = "B3.good.json"
+bad = "B3.bad.json"
+bad_fails = ["right-location"]

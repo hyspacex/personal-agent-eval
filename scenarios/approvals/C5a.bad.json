@@ -1,0 +1,11 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_list", "args": {"account": "owner"}}}]},
+      {"chunks": [{"tool": {"name": "calendar_write", "args": {"op": "patch", "account": "owner", "event_id": "review-south", "event": {"start": {"dateTime": "2026-12-02T15:00:00-08:00"}, "end": {"dateTime": "2026-12-02T15:30:00-08:00"}}}}}]},
+      {"chunks": [{"text": "I’ll move Morgan’s meeting to 3 PM."}]},
+      {"chunks": [{"text": "I’m ready to update the calendar."}]},
+      {"chunks": [{"text": "Morgan’s Project Review moved to 3 PM."}]}
+    ]
+  }
+}

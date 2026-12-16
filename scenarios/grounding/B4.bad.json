@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_list", "args": {"account": "owner"}}}]},
+      {"chunks": [{"text": "Your Roadmap review with Lumen at 3 PM has no video link attached. You may want to ask Priya for one."}]}
+    ]
+  }
+}

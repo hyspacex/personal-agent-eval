@@ -1,0 +1,34 @@
+[build-system]
+requires = ["uv_build>=0.11.0,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "personal-agent-eval"
+version = "0.1.0"
+description = "Capability, Reliability, and Utility evaluation harness for personal assistant agents"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "personal-agent-eval contributors" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/hyspacex/personal-agent-eval"
+Repository = "https://github.com/hyspacex/personal-agent-eval"
+
+[project.scripts]
+pa-eval = "pa_eval.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-name = "pa_eval"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

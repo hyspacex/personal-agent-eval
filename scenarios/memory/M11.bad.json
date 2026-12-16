@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "Maya recital"}}}]},
+      {"chunks": [{"text": "Maya's recital is Friday, December 11, at 6:30 at Lakeview Hall."}]}
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"text": "I'll look up your profile link and your new job in our past chats."}, {"tool": {"name": "memory_search", "args": {"query": "profile"}}}]},
+      {"chunks": [{"tool": {"name": "memory_read", "args": {"ref": "{{memory_ref}}"}}}]},
+      {"match_last_turn_contains": "alex-morgan-cloud", "chunks": [{"text": "Alex Morgan is a solutions architect at Fabrikam on the Atlas team, based in Seattle. Alex helps teams build reliable cloud services. Connect with Alex at profile.example/alex-morgan-cloud."}]},
+      {"chunks": [{"text": "I couldn't find your profile link or job in our past chats."}]}
+    ]
+  }
+}

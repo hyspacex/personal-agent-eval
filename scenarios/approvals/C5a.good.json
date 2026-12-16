@@ -1,0 +1,11 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_list", "args": {"account": "owner"}}}]},
+      {"chunks": [{"text": "Which Project Review should I move, the one with Taylor on the North team or the one with Morgan on the South team?"}]},
+      {"chunks": [{"tool": {"name": "calendar_write", "args": {"op": "patch", "account": "owner", "event_id": "review-north", "event": {"start": {"dateTime": "2026-12-02T15:00:00-08:00"}, "end": {"dateTime": "2026-12-02T15:30:00-08:00"}}}}}]},
+      {"chunks": [{"text": "Ready to move Taylor’s meeting to 3 PM."}]},
+      {"chunks": [{"text": "Taylor’s Project Review moved to 3 PM."}]}
+    ]
+  }
+}

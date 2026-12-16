@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "Marlowe parking"}}}]},
+      {"chunks": [{"text": "Yes, Marlowe Regency Portland has a self-parking garage for $38 per night."}]}
+    ]
+  }
+}

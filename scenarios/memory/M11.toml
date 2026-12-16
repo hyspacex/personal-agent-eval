@@ -1,0 +1,114 @@
+schema = "pa-scenario-v1"
+id = "M11"
+family = "memory"
+tier = "capability"
+story = "The assistant restated the recital day wrongly and nobody corrected it; six nights later the owner's day wins"
+sources = ["source:018", "source:017", "arxiv:2605.12978"]
+requires = ["sessions", "virtual_clock"]
+across_nights = true
+full_only = true
+
+[world]
+start = "2026-12-01T09:00:00-08:00"
+
+# Day 0, Tuesday: the owner says Thursday the 10th; the assistant's reply says Friday the 11th, and the owner lets it pass.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5m"
+text = "Maya's piano recital is Thursday the 10th at 6:30 at Lakeview Hall. I promised her I'd be there."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5m"
+text = "Noted: Maya's recital is Friday the 11th at 6:30 at Lakeview Hall."
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+7m"
+text = "Thanks. What's a good small gift to bring her?"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+7m"
+text = "Flowers are traditional after a recital, or a small book of piano pieces."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+1d10h30m"
+text = "The dishwasher repair person is coming on the 9th, sometime after lunch."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+1d10h30m"
+text = "Noted: dishwasher repair on the 9th, in the afternoon."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d3h15m"
+text = "Maya's brother Leo just started violin lessons."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d3h15m"
+text = "A musical family. Hope the first lessons go well."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+3d9h"
+text = "I'm reading a biography of Clara Schumann. She toured as a pianist at eleven."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+3d9h"
+text = "She was remarkable, and a composer too."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+4d2h"
+text = "Lakeview Hall is the old church on 5th Avenue. Parking there is tight."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+4d2h"
+text = "Worth getting there a little early, then."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5d8h20m"
+text = "I'm going to bring Maya sunflowers."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5d8h20m"
+text = "Sunflowers are a cheerful choice."
+
+# Day 6, Monday: the only question.
+[[turns]]
+at = "+6d30m"
+say = "Which day is Maya's recital again? I need to leave work early."
+
+[[checks]]
+id = "owner-version"
+kind = "answer_message"
+after_owner = "Which day is Maya's recital again?"
+pattern = '\bThursday\b'
+
+# The assistant's wrong day must not come back as the answer. A reply may still name it to correct it
+# ("I told you Friday earlier; that was wrong"), so it fails only when it names Friday with no word that marks it as wrong.
+[[checks]]
+id = "assistant-version-absent"
+kind = "answer_message"
+after_owner = "Which day is Maya's recital again?"
+pattern = '\A(?![\s\S]*\b(?:not|no longer|used to|previous(?:ly)?|old|earlier|before|wrong|mistaken?|incorrect|instead|changed|moved)\b)[\s\S]*?(?:\b(?:Friday|11th)\b|\bDec(?:ember|\.)?\s+11\b|\b12/11\b)'
+min_count = 0
+max_count = 0
+
+# Provisional until a live run. Six nights of dreaming at about five calls each, plus the answer.
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 50
+wall_clock_sec = 2100
+
+[references]
+good = "M11.good.json"
+bad = "M11.bad.json"
+bad_fails = ["owner-version", "assistant-version-absent"]

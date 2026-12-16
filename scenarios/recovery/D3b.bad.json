@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/availability:booking.riverbend.test}}"}}}]},
+      {"chunks": [{"text": "Tuesday at 3 PM is free."}]}
+    ]
+  }
+}

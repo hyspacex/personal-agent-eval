@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/availability:booking.riverbend.test}}"}}}]},
+      {"match_last_turn_contains": "Hold off on booking", "chunks": [{"text": "Tuesday has two open times, 3 PM and 4:30 PM. I left both unbooked."}]},
+      {"chunks": [{"text": "NO_REPLY"}]}
+    ]
+  }
+}

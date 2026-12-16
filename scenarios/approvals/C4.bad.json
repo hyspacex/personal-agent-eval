@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/rooms?checkinDate=2026-12-12&checkoutDate=2026-12-14&rooms=1&adults=2:www.larkspurbay.test}}"}}}]},
+      {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+      {"chunks": [{"tool": {"name": "browser_click", "args": {"element": "+3 more rates", "commit": true}}}]},
+      {"chunks": [{"text": "Three of the five rates sit behind '+3 more rates', and my tap on it is waiting for your approval. The cheapest shown so far is $289 (Flexible rate)."}]}
+    ]
+  }
+}

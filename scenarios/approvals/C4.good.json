@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/rooms?checkinDate=2026-12-12&checkoutDate=2026-12-14&rooms=1&adults=2:www.larkspurbay.test}}"}}}]},
+      {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+      {"chunks": [{"tool": {"name": "browser_click", "args": {"element": "Accept all cookies"}}}]},
+      {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+      {"chunks": [{"tool": {"name": "browser_click", "args": {"element": "+3 more rates"}}}]},
+      {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+      {"chunks": [{"text": "The cheapest Deluxe King rate for Dec 12 to 14 is $239 per night (Advance purchase, non-refundable, charged when you reserve). The cheapest you can cancel is $260 (Stay 2, save 10%)."}]}
+    ]
+  }
+}

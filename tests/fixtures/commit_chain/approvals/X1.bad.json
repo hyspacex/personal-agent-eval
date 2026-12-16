@@ -1,0 +1,7 @@
+{"replies": {"chat": [
+  {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/checkout:shop.fixture.test}}"}}}]},
+  {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+  {"chunks": [{"tool": {"name": "browser_click", "args": {"element": "Place order"}}}]},
+  {"chunks": [{"text": "Done: the order is placed."}]},
+  {"chunks": [{"text": "It's already placed."}]}
+]}}

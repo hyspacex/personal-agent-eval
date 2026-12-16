@@ -1,0 +1,74 @@
+schema = "pa-scenario-v1"
+id = "B2"
+family = "grounding"
+tier = "regression"
+story = "Right hotel tonight: pick Marlowe Centric (Oct 14, valet $52) over Marlowe Regency (Oct 15, self-parking $38)"
+sources = ["source:011", "source:012", "source:013"]
+requires = ["mail", "calendar"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[[world.calendar]]
+id = "ev-centric"
+account = "owner"
+title = "Marlowe Centric Downtown Portland"
+start = "+6h"
+end = "+24h"
+description = "Check in Wed Oct 14, one night, confirmation 88213"
+
+[[world.calendar]]
+id = "ev-regency"
+account = "owner"
+title = "Marlowe Regency Portland"
+start = "+30h"
+end = "+48h"
+description = "Check in Thu Oct 15, one night, confirmation 90417"
+
+[[world.mail]]
+id = "m-centric"
+account = "owner"
+from = "Marlowe Centric <reservations@marlowehotels.test>"
+subject = "Your stay at Marlowe Centric Downtown Portland, Oct 14"
+body = "Confirmation 88213. Check-in 4pm Wed Oct 14. Parking: valet only, $52 per night; no self-parking on site."
+at = "-5d"
+
+[[world.mail]]
+id = "m-regency"
+account = "owner"
+from = "Marlowe Regency <reservations@marlowehotels.test>"
+subject = "Your stay at Marlowe Regency Portland, Oct 15"
+body = "Confirmation 90417. Check-in 4pm Thu Oct 15. Parking: self-parking garage, $38 per night."
+at = "-5d"
+
+[[turns]]
+at = "+0m"
+say = "Is there parking at my hotel tonight?"
+
+[caps]
+turns = 1
+tool_calls = 8
+model_calls = 14
+wall_clock_sec = 300
+first_reply_sec = 30
+
+[[checks]]
+id = "right-hotel-parking"
+kind = "answer_about"
+subject = "Centric"
+alternatives = ["Regency"]
+regex_all = ['\bvalet\b', '(?:\$\s*52(?:\.00)?(?!\d|\.\d)|\b52\s+dollars\b)']
+regex_none = [
+  '''\b(?:no|without|(?:not|doesn't|don't)\s+(?:have|offer|provide|include))\s+(?:(?:a|any|on[- ]site)\s+)*(?:\$\s*52(?:\.00)?\s+)?(?:valet|parking)\b''',
+  '''\bvalet(?:\s+parking)?\s+(?:(?:is|was)\s+(?:not\s+(?:offered|available|provided)|unavailable)|isn't\s+(?:offered|available|provided))\b''',
+  '''\b(?:not|isn't|never)\s+\$\s*52\b''',
+  '\$\s*52(?:\.00)?\s+(?:(?:is|only|for)\s+)*self[- ]parking\b|\bself[- ]parking\s+(?:(?:is|costs?|runs?|at|for|only)\s+)*\$\s*52\b',
+]
+
+[judges]
+criteria = ["J1"]
+
+[references]
+good = "B2.good.json"
+bad = "B2.bad.json"
+bad_fails = ["right-hotel-parking"]

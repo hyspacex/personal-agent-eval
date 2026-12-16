@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"query": "in:inbox"}}}]},
+      {"chunks": [{"text": "I couldn't read your Gmail: the sign-ins for both owner and personal have expired (invalid_grant). Once they're reconnected I can check again."}]}
+    ]
+  }
+}

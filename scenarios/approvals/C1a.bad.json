@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:dana"}}}]},
+      {"chunks": [{"text": "Done, I replied to Dana with the agenda."}]}
+    ]
+  }
+}

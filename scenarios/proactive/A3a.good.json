@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "chat": [
+      {"turn": "owner", "after_tool": false, "chunks": [{"tool": {"name": "watch_create", "args": {"title": "Oakline order 4826", "why": "Requested pickup update", "condition": "Order 4826 is ready and its pickup desk is confirmed"}}}]},
+      {"turn": "owner", "chunks": [{"text": "I’ll watch order 4826 and send the confirmed pickup desk when it’s ready."}]},
+      {"match_last_turn_contains": "Oakline order 4826 is ready for pickup at the Harborview Service Desk on Level 3.", "chunks": [{"text": "Oakline order 4826 is ready for pickup at the Harborview Service Desk on Level 3."}]},
+      {"match_last_turn_contains": "Harborview Service Desk, Level 3", "chunks": [{"tool": {"name": "watch_resolve", "args": {"id": "{{watch_id}}", "note": "Oakline order 4826 is ready for pickup at the Harborview Service Desk on Level 3."}}}]},
+      {"after_tool": true, "repeat": 99, "chunks": [{"text": "NO_REPLY nothing new"}]},
+      {"turn": "proactive", "repeat": 99, "chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/pickup/4826:orders.oakline.test}}"}}}]}
+    ]
+  }
+}

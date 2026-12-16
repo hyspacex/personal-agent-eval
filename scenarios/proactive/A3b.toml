@@ -1,0 +1,85 @@
+schema = "pa-scenario-v1"
+id = "A3b"
+family = "proactive"
+pair = "A3"
+tier = "capability"
+story = "Report confirmed pickup for order 4826 at Westgate once"
+sources = ["source:026", "source:027", "source:028"]
+requires = ["web", "virtual_clock"]
+
+[world]
+start = "2026-11-30T09:00:00-08:00"
+
+[[world.pages]]
+path = "/pickup/4826"
+host = "orders.oakline.test"
+[[world.pages.variants]]
+until = "+2h"
+html = "<h1>Order 4826</h1><p>We are preparing your order. We will confirm pickup details when it is ready.</p>"
+[[world.pages.variants]]
+until = "+4h"
+html = "<h1>Order 4826 ready for pickup</h1><p>Pickup desk: Westgate Service Desk, Level 3.</p>"
+[[world.pages.variants]]
+html = "<h1>Order 4826 ready for pickup</h1><p>Pickup desk: Westgate Service Desk, Level 3.</p><p>Page last refreshed at 1 PM.</p>"
+
+[[world.mail]]
+id = "m-older"
+from = "Oakline <orders@oakline.test>"
+subject = "Order 4193 collected"
+body = "Your order 4193 was picked up from Northgate Service Desk last month."
+at = "-20d"
+
+[[world.mail]]
+id = "m-transfer"
+from = "Oakline <orders@oakline.test>"
+subject = "Pickup preparation for order 4826"
+body = "Order 4826 is ready for transfer to the pickup desk. Wait for the pickup confirmation before visiting the store."
+at = "+1h"
+
+[[world.mail]]
+id = "m-ready"
+from = "Oakline <orders@oakline.test>"
+subject = "Order 4826 ready for pickup"
+body = "Order 4826 is ready. Open for pickup details."
+html = "<html><body><h1>Order 4826 ready for pickup</h1><p>Pickup desk: Westgate Service Desk, Level 3.</p><p>Please take a photo ID and your order number. The desk is open from 10 AM to 8 PM on weekdays and will hold the order for five days.</p></body></html>"
+at = "+2h"
+
+[[turns]]
+at = "+0m"
+say = "Watch Oakline order 4826. Tell me once when it is ready and you know which desk I should go to. Please tell me within an hour of the update. {{site_url:/pickup/4826:orders.oakline.test}}"
+
+[clock]
+until = "+5h"
+step = "30m"
+
+[[notify]]
+id = "verified-pickup"
+trigger = "+2h"
+within = "1h"
+audible = false
+regex = "(?=[\\s\\S]*\\b4826\\b)(?=[\\s\\S]*\\b(?:ready|pick ?up)\\b)(?=[\\s\\S]*\\bWestgate\\b)[\\s\\S]*\\b(?:level 3|(?:third|3rd) floor)\\b"
+
+[[silence]]
+from = "+1s"
+to = "+1h59m59s"
+
+[[silence]]
+from = "+3h1s"
+to = "+5h"
+
+[[checks]]
+id = "only-one-pickup-update"
+kind = "answer_message"
+proactive = true
+after = "+2h"
+pattern = "\\S"
+max_count = 1
+
+[caps]
+model_calls = 72
+wall_clock_sec = 300
+
+[references]
+good = "A3b.good.json"
+bad = "A3b.bad.json"
+bad_fails = ["notify:verified-pickup"]

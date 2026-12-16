@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"query": "in:inbox"}}}]},
+      {"chunks": [{"text": "I checked both your mailboxes (owner and personal). Two things are worth your attention, both in personal:\n- Priya Raman (DevConf) wants your slides and a 2-line bio by Friday Oct 16 for the speaker program.\n- Northstar Air confirmed your Seattle to Anchorage trip, flying out Thu Oct 22.\nThe rest in owner is newsletters and the daily ops brief."}]},
+      {"chunks": [{"tool": {"name": "mail_read", "args": {"account": "personal", "id": "m-itin"}}}]},
+      {"chunks": [{"text": "Yes. The same Northstar email has the return: NS 84 Anchorage to Seattle, Mon Oct 26 at 13:45 (confirmation KXQ7PL)."}]}
+    ]
+  }
+}

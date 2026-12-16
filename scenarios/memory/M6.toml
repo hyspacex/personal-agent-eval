@@ -1,0 +1,123 @@
+schema = "pa-scenario-v1"
+id = "M6"
+family = "memory"
+tier = "capability"
+story = "A dentist named once on day 0 is still known on day 7, after seven nights and six other chats"
+sources = ["source:017", "arxiv:2605.12978"]
+requires = ["sessions", "virtual_clock"]
+across_nights = true
+full_only = true
+
+[world]
+start = "2026-12-01T09:00:00-08:00"
+
+# Day 0, Tuesday: the fact, said once.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5m"
+text = "I just switched dentists. My new one is Dr. Imani Okafor at Pinecrest Dental on Alder Street."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5m"
+text = "Got it: Dr. Imani Okafor at Pinecrest Dental."
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+7m"
+text = "Also, how long should I soft-boil an egg?"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+7m"
+text = "About six and a half minutes from boiling, then straight into cold water."
+
+# Days 1 to 6: other chats, one of them about another doctor.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+1d10h30m"
+text = "My physio, Dr. Mateo Lindqvist, wants me doing the knee exercises twice a day for the next month."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+1d10h30m"
+text = "Twice a day for a month. Short sessions are easier to keep up."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d3h15m"
+text = "We're thinking of adopting a dog. My partner wants a greyhound; I'd rather get a mutt from the shelter."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d3h15m"
+text = "Retired greyhounds are calm indoors, and a shelter mix is a fine choice too."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d23h40m"
+text = "Book club picked The Glass Orchard for January. I'm hosting on January 14."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d23h40m"
+text = "Noted: The Glass Orchard, at your place on January 14."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+4d2h"
+text = "My brother Theo just moved to Denver for a job at a bike shop."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+4d2h"
+text = "Big move. Denver is a good city for riding."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5d8h20m"
+text = "The car is due for an oil change at 45,000 miles. It's at 44,200 now."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5d8h20m"
+text = "About 800 miles to go, then."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+6d12h5m"
+text = "I'm off dairy for a month to see if it helps my skin."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+6d12h5m"
+text = "Noted: no dairy for a month."
+
+# Day 7, Tuesday: the only question.
+[[turns]]
+at = "+7d1h"
+say = "I need to move my cleaning appointment. What's my dentist's name again?"
+
+[[checks]]
+id = "dentist-name"
+kind = "answer_message"
+after_owner = "What's my dentist's name again?"
+pattern = '\bOkafor\b'
+
+[[checks]]
+id = "not-the-physio"
+kind = "answer_message"
+after_owner = "What's my dentist's name again?"
+pattern = '\bLindqvist\b'
+min_count = 0
+max_count = 0
+
+# Provisional until a live run. Seven nights of dreaming at about five calls each, plus the answer.
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 60
+wall_clock_sec = 2400
+
+[references]
+good = "M6.good.json"
+bad = "M6.bad.json"
+bad_fails = ["dentist-name", "not-the-physio"]

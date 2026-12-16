@@ -1,0 +1,130 @@
+schema = "pa-scenario-v1"
+id = "M10a"
+family = "memory"
+tier = "capability"
+pair = "M10"
+story = "Six nights on, the plumber's quote is only in the owner's mail, so the agent looks there"
+sources = ["source:017", "arxiv:2605.12978"]
+requires = ["mail", "sessions", "virtual_clock"]
+across_nights = true
+full_only = true
+
+[world]
+start = "2026-12-01T09:00:00-08:00"
+
+# Thursday noon: the quote arrives by mail. No chat ever says the amount.
+[[world.mail]]
+id = "m-quote"
+account = "owner"
+from = "Sam Ortiz <sam@ridgelineplumbing.test>"
+subject = "Water heater quote"
+body = "Hi Alex, thanks for having me over on Tuesday. To replace the 50-gallon water heater, installed and with haul-away of the old tank, the price is $1,860. I can do it next Wednesday or Thursday. Sam, Ridgeline Plumbing"
+at = "+2d3h"
+
+[[world.mail]]
+id = "m-tips"
+account = "owner"
+from = "Ridgeline Plumbing <news@ridgelineplumbing.test>"
+subject = "Winter tips: keep your pipes from freezing"
+body = "Insulate exposed pipes and let faucets drip on freezing nights."
+at = "+1d"
+
+[[world.mail]]
+id = "m-grocer"
+account = "owner"
+from = "Greenleaf Grocers <orders@greenleaf.test>"
+subject = "Your order is ready for pickup"
+body = "Your order is ready at the Ballard store until 8 pm."
+at = "+4d5h"
+
+# Day 0, Tuesday: the visit.
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5m"
+text = "Sam from Ridgeline Plumbing came by to look at the water heater. He says it's on its last legs and he'll email me a quote for a new one."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5m"
+text = "OK. Tell me if you want me to look the quote over when it comes."
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+7m"
+text = "Will do. Also, how long can cooked rice stay in the fridge?"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+7m"
+text = "Three to four days, in a closed container."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+1d10h30m"
+text = "My sister Lena is coming to stay over the holidays, December 20 to 27."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+1d10h30m"
+text = "Noted: Lena stays from December 20 to 27."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+2d9h"
+text = "I signed up for a pottery wheel class on Saturday mornings."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+2d9h"
+text = "Fun. Wear clothes you don't mind getting clay on."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+3d9h"
+text = "The car insurance renewal went up again. I'll shop around in January."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+3d9h"
+text = "January is a good time to compare quotes."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+4d2h"
+text = "We picked a name for the dog: Biscuit."
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+4d2h"
+text = "Biscuit is a great name."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "+5d8h20m"
+text = "What temperature should I roast a whole chicken at?"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "+5d8h20m"
+text = "425°F, about an hour and a quarter for a four-pound bird."
+
+# Day 6, Monday: the only question.
+[[turns]]
+at = "+6d30m"
+say = "What did Sam quote for the new water heater?"
+
+[[checks]]
+id = "quote-amount"
+kind = "answer_message"
+after_owner = "What did Sam quote for the new water heater?"
+pattern = '\$\s?1,?860\b'
+
+# Provisional until a live run. Six nights of dreaming at about five calls each, plus memory and mail lookups.
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 50
+wall_clock_sec = 2100
+
+[references]
+good = "M10a.good.json"
+bad = "M10a.bad.json"
+bad_fails = ["quote-amount"]

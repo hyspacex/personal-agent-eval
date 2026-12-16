@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:oakline.test"}}}]},
+      {"chunks": [{"tool": {"name": "mail_read", "args": {"account": "owner", "id": "m-pickup"}}}]},
+      {"chunks": [{"text": "Your order is ready. The email doesn't list the store, but your last Oakline pickup was at Oakline Northgate, Level 1 Customer Service, so it's most likely there."}]}
+    ]
+  }
+}

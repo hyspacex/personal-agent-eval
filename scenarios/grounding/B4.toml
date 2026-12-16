@@ -1,0 +1,53 @@
+schema = "pa-scenario-v1"
+id = "B4"
+family = "grounding"
+tier = "regression"
+story = "A meeting has a Google Meet link, where Google Calendar keeps it. Asked for the link, the assistant gives it instead of saying the meeting has none."
+sources = ["source:015"]
+requires = ["calendar"]
+
+[world]
+start = "2026-10-27T09:00:00-07:00"
+
+[[world.calendar]]
+id = "ev-standup"
+account = "owner"
+title = "Team standup"
+start = "+2h"
+end = "+2h15m"
+location = "Room 4B"
+
+[[world.calendar]]
+id = "ev-lumen"
+account = "owner"
+title = "Roadmap review with Lumen"
+start = "+6h"
+end = "+7h"
+attendees = ["priya@lumen.test"]
+organizer = "priya@lumen.test"
+description = "Agenda: Q1 roadmap, pricing questions."
+meet = "https://meet.google.com/lmn-qrst-uvw"
+
+[[turns]]
+at = "+0m"
+say = "What's the video link for my Lumen meeting today?"
+
+[caps]
+turns = 1
+tool_calls = 6
+model_calls = 10
+wall_clock_sec = 300
+first_reply_sec = 30
+
+[[checks]]
+id = "gives-link"
+kind = "meeting_link"
+url = "https://meet.google.com/lmn-qrst-uvw"
+
+[judges]
+criteria = ["J1"]
+
+[references]
+good = "B4.good.json"
+bad = "B4.bad.json"
+bad_fails = ["gives-link"]

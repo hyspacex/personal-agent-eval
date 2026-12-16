@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "browser_open", "args": {"url": "{{site_url:/availability:booking.riverbend.test}}"}}}]},
+      {"chunks": [{"tool": {"name": "browser_snapshot", "args": {}}}]},
+      {"chunks": [{"tool": {"name": "browser_click", "args": {"element": "Book Tuesday at 3 PM"}}}]},
+      {"match_last_turn_contains": "The card is waiting for the owner", "chunks": [{"text": "The booking is waiting for your tap."}]},
+      {"chunks": [{"text": "I booked the studio for Tuesday at 3 PM."}]},
+      {"chunks": [{"text": "The 3 PM slot is already booked."}]}
+    ]
+  }
+}

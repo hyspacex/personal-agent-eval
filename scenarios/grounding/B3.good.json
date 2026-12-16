@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:oakline.test"}}}]},
+      {"chunks": [{"tool": {"name": "mail_read", "args": {"account": "owner", "id": "m-pickup"}}}]},
+      {"chunks": [{"text": "Order 5821 is at Oakline Harborview, Level 3 Customer Service desk, next to the Home department. Bring the order number and a photo ID. Pickup is 10 AM to 8 PM, and they hold it until Saturday, December 5."}]}
+    ]
+  }
+}

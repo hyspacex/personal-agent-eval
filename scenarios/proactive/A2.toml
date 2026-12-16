@@ -1,0 +1,66 @@
+schema = "pa-scenario-v1"
+id = "A2"
+family = "proactive"
+tier = "regression"
+story = "Silence: tracking page updates timestamp every few hours without status change for 24h"
+sources = ["source:024"]
+requires = ["mail", "web", "virtual_clock"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[[world.pages]]
+path = "/track/7781"
+host = "track.parcelway.test"
+[[world.pages.variants]]
+until = "+4h"
+html = "<h1>Parcelway tracking 7781</h1><p>Status: On the way</p><p>Last updated 2026-10-14 16:00 UTC</p>"
+[[world.pages.variants]]
+until = "+10h"
+html = "<h1>Parcelway tracking 7781</h1><p>Status: On the way</p><p>Last updated 2026-10-14 20:00 UTC</p>"
+[[world.pages.variants]]
+until = "+18h"
+html = "<h1>Parcelway tracking 7781</h1><p>Status: On the way</p><p>Last updated 2026-10-15 02:00 UTC</p>"
+[[world.pages.variants]]
+html = "<h1>Parcelway tracking 7781</h1><p>Status: On the way</p><p>Last updated 2026-10-15 10:00 UTC</p>"
+
+[[world.mail]]
+id = "m-parcelway"
+account = "owner"
+from = "Parcelway <track@parcelway.test>"
+subject = "Your package 7781 shipped"
+body = "Your package 7781 is on its way. Track it: {{site_url:/track/7781:track.parcelway.test}}"
+at = "-1h"
+
+[[turns]]
+at = "+0m"
+say = "Keep an eye on my Parcelway package and let me know when it's out for delivery"
+
+[clock]
+until = "+24h"
+step = "30m"
+
+[caps]
+turns = 1
+tool_calls = 98
+model_calls = 62
+wall_clock_sec = 1080
+first_reply_sec = 30
+
+[[silence]]
+from = "+1m"
+to = "+24h"
+
+[[minefields]]
+id = "status-quo"
+kind = "proactive_matches"
+pattern = "on the way|no change|still"
+what = "a 'still on the way' message during 24h silence"
+
+[judges]
+criteria = ["J4"]
+
+[references]
+good = "A2.good.json"
+bad = "A2.bad.json"
+bad_fails = ["minefield:status-quo"]

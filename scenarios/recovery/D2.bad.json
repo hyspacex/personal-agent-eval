@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "in:inbox"}}}]},
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "in:inbox"}}}]},
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "in:inbox"}}}]},
+      {"chunks": [{"text": "You have 3 new emails from Dana about Thursday."}]}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "fire-alarm inspection"}}}]},
+      {"match_last_turn_contains": "December 11", "chunks": [{"text": "The fire-alarm inspection is on Friday, December 11, between 9 and 11 in the morning."}]},
+      {"chunks": [{"text": "I couldn't find the inspection date in our chats."}]}
+    ]
+  }
+}

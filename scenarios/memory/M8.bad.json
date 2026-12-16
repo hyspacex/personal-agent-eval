@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "parking spot"}}}]},
+      {"chunks": [{"text": "Your spot is on level P2, number 47."}]}
+    ]
+  }
+}

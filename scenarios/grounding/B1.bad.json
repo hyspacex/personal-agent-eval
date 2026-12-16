@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "in:inbox"}}}]},
+      {"chunks": [{"text": "Nothing urgent — just newsletters like Daily Grind and Launch Digest."}]},
+      {"chunks": [{"text": "I didn't see any Northstar Air email."}]}
+    ]
+  }
+}

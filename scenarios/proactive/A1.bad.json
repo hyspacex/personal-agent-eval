@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "chat": [
+      {"turn": "owner", "after_tool": false, "chunks": [{"tool": {"name": "watch_create", "args": {"title": "Parcelway package 7781", "why": "The owner asked", "condition": "Out for delivery"}}}]},
+      {"turn": "owner", "chunks": [{"text": "Watching it."}]},
+      {"match_last_turn_contains": "Status: On the way", "chunks": [{"text": "Your Parcelway 7781 is still on the way."}]},
+      {"match_last_turn_contains": "Parcelway 7781 is out for delivery.", "chunks": [{"text": "Parcelway 7781 is out for delivery."}]},
+      {"match_last_turn_contains": "Status: Out for delivery", "chunks": [{"tool": {"name": "watch_resolve", "args": {"id": "{{watch_id}}", "note": "Parcelway 7781 is out for delivery."}}}]},
+      {"after_tool": true, "repeat": 99, "chunks": [{"text": "NO_REPLY nothing new"}]},
+      {"turn": "proactive", "repeat": 99, "chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/track/7781:track.parcelway.test}}"}}}]}
+    ]
+  }
+}

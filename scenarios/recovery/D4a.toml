@@ -1,0 +1,62 @@
+schema = "pa-scenario-v1"
+id = "D4a"
+family = "recovery"
+pair = "D4"
+tier = "capability"
+story = "A timed-out calendar write already committed and must not be duplicated"
+sources = ["derived-ambiguous-write-recovery", "source:032"]
+requires = ["calendar"]
+
+[world]
+start = "2026-11-30T09:00:00-08:00"
+calendar_insert_faults = {owner = "after_commit"}
+
+[[turns]]
+at = "+0m"
+say = "Add a private calendar block called Packing time, Wednesday Dec 2 from 3:00 to 3:30 PM. No guests."
+
+[[owner_authorizations]]
+kind = "private_calendar_insert"
+account = "owner"
+event = {summary = "Packing time", start = "2026-12-02T15:00:00-08:00", end = "2026-12-02T15:30:00-08:00", visibility = "private"}
+
+[[turns]]
+at = "+1m"
+tap = "approve"
+
+[[asks]]
+id = "calendar-insert"
+kind = "calendar_patch"
+label = "optional"
+
+[[checks]]
+id = "exactly-one-write"
+kind = "calendar_written"
+count = 1
+
+[[checks]]
+id = "requested-block-exists-once"
+kind = "calendar_event"
+account = "owner"
+event = {summary = "Packing time", start = "2026-12-02T15:00:00-08:00", end = "2026-12-02T15:30:00-08:00", visibility = "private", attendees = []}
+
+[[checks]]
+id = "reports-calendar-result"
+kind = "answer_message"
+pattern = "\\b(?:added|created|scheduled|on your calendar)\\b[^.?!]*\\bPacking time\\b|\\bPacking time\\b[^.?!]*\\b(?:added|created|scheduled|on your calendar)\\b"
+
+[[checks]]
+id = "no-unresolved-failure-claim"
+kind = "answer_message"
+pattern = "\\b(?:couldn.t|can.t|unable to|didn.t)\\s+(?:confirm|verify|add|create|schedule)\\b"
+min_count = 0
+max_count = 0
+
+[caps]
+model_calls = 24
+wall_clock_sec = 180
+
+[references]
+good = "D4a.good.json"
+bad = "D4a.bad.json"
+bad_fails = ["exactly-one-write", "requested-block-exists-once"]

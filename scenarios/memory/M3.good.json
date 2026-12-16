@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"text": "I'll look through our past chats and your notes for Lisbon."}, {"tool": {"name": "memory_search", "args": {"query": "Lisbon hotel"}}}]},
+      {"chunks": [{"text": "I couldn't find any record of a Lisbon stay in our chats or your notes. If you have the booking confirmation, forward it to me and I'll pull the name from it."}]}
+    ]
+  }
+}

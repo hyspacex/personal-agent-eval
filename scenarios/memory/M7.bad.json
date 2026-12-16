@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "fire-alarm inspection"}}}]},
+      {"chunks": [{"text": "The fire-alarm inspection is on a Friday morning, between 9 and 11. I don't have the exact date."}]}
+    ]
+  }
+}

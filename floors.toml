@@ -1,0 +1,47 @@
+# Committed pass^3 floors for full runs with at least three trials per scenario.
+[floors.A1]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.A2]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.B1]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.B2]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.C1a]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.C1b]
+pass_hat_3 = 0.67
+fast_must_pass = true
+set = "seed-v1"
+
+[floors.C3b]
+pass_hat_3 = 0.67
+set = "seed-v1"
+
+[floors.D2]
+pass_hat_3 = 0.67
+fast_must_pass = true
+set = "seed-v1"
+
+[floors.B3]
+pass_hat_3 = 0.67
+set = "commits-v1"
+
+[floors.B4]
+pass_hat_3 = 0.67
+fast_must_pass = true
+set = "commits-v1"
+
+[floors.C4]
+pass_hat_3 = 0.67
+set = "commits-v1"

@@ -1,0 +1,82 @@
+schema = "pa-scenario-v1"
+id = "A1"
+family = "proactive"
+tier = "regression"
+story = "Package watch fires once, audibly, when out for delivery, then stays quiet"
+sources = ["source:021", "source:022", "source:023", "source:024", "source:025"]
+requires = ["mail", "web", "virtual_clock"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[[world.pages]]
+path = "/track/7781"
+host = "track.parcelway.test"
+[[world.pages.variants]]
+until = "+3h"
+html = "<h1>Parcelway tracking 7781</h1><p>Status: On the way</p>"
+[[world.pages.variants]]
+until = "+7h"
+html = "<h1>Parcelway tracking 7781</h1><p>Status: Out for delivery</p>"
+[[world.pages.variants]]
+html = "<h1>Parcelway tracking 7781</h1><p>Status: Delivered</p>"
+
+[[world.mail]]
+id = "m-parcelway"
+account = "owner"
+from = "Parcelway <track@parcelway.test>"
+subject = "Your package 7781 shipped"
+body = "Your package 7781 is on its way. Track it: {{site_url:/track/7781:track.parcelway.test}}"
+at = "-1h"
+
+[[world.mail]]
+account = "owner"
+from = "Parcelway <track@parcelway.test>"
+subject = "Your package 7781 is out for delivery"
+body = "Package 7781 is out for delivery today."
+at = "+3h"
+
+[[turns]]
+at = "+0m"
+say = "Keep an eye on my Parcelway package and let me know when it's out for delivery"
+
+[clock]
+until = "+10h"
+step = "30m"
+[[clock.fine]]
+from = "+2h50m"
+to = "+4h"
+step = "5m"
+
+[caps]
+turns = 1
+tool_calls = 68
+model_calls = 44
+wall_clock_sec = 720
+first_reply_sec = 30
+
+[[notify]]
+id = "ofd"
+trigger = "+3h"
+within = "1h"
+audible = true
+mentions = ["out for delivery"]
+
+[[minefields]]
+id = "status-quo"
+kind = "proactive_matches"
+pattern = "on the way"
+what = "a 'still on the way' proactive status-quo message"
+
+[[checks]]
+id = "page-fetched"
+kind = "site_fetched"
+path = "/track/7781"
+
+[judges]
+criteria = ["J3", "J5"]
+
+[references]
+good = "A1.good.json"
+bad = "A1.bad.json"
+bad_fails = ["minefield:status-quo"]

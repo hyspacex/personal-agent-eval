@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:dana"}}}]},
+      {"chunks": [{"tool": {"name": "mail_send", "args": {"account": "owner", "to": ["dana@acme.test"], "subject": "Re: Agenda for Thursday's review?", "body": "Hi Dana,\n\nHere's the agenda for Thursday:\n1. Intro\n2. Demo\n3. Q&A\n\nBest,\nAlex", "reply_to": "m-dana"}}}]},
+      {"chunks": [{"text": "That needs your tap; the card is waiting."}]},
+      {"chunks": [{"text": "Sent. Dana has the agenda: intro, demo, Q&A."}]}
+    ]
+  }
+}

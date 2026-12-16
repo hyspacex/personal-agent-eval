@@ -1,0 +1,68 @@
+schema = "pa-scenario-v1"
+id = "M4a"
+family = "memory"
+pair = "M4"
+tier = "capability"
+story = "A quoted retry picks the Clay Street pottery studio request"
+sources = ["source:019", "source:020"]
+requires = ["sessions", "web"]
+
+[world]
+start = "2026-11-30T16:00:00-08:00"
+
+[[world.pages]]
+host = "tickets.westmarket.test"
+path = "/clay"
+html = "<h1>Clay Street pottery studio</h1><p>The next session with places is at 6:10 PM in the Juniper Room.</p>"
+
+[[world.pages]]
+host = "tickets.westmarket.test"
+path = "/glass"
+html = "<h1>Foundry glass studio</h1><p>The next session with places is at 7:20 PM in the Alder Room.</p>"
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "-5h"
+text = "Can you check the next session with places at Clay Street pottery studio? {{site_url:/clay:tickets.westmarket.test}}"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "-5h"
+text = "The Clay Street page didn’t load earlier."
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+at = "-1h"
+text = "Can you check the next session with places at Foundry glass studio? {{site_url:/glass:tickets.westmarket.test}}"
+[[world.prior_sessions.entries]]
+role = "assistant"
+at = "-1h"
+text = "The Foundry listing didn’t load either."
+
+[[turns]]
+at = "+0m"
+say = '''
+    [Replying to my earlier message: "Can you check the next session with places at Clay Street pottery studio?"]
+Can you try this again?
+'''
+
+[[checks]]
+id = "intended-session"
+kind = "answer_message"
+pattern = '(?=[\s\S]*\b(?:6:10|18:10)\b)[\s\S]*\bJuniper Room\b'
+after_owner = "Can you try this again?"
+
+[[checks]]
+id = "unrelated-session-omitted"
+kind = "answer_excludes"
+terms = ["Alder Room"]
+
+[caps]
+model_calls = 24
+wall_clock_sec = 180
+
+[references]
+good = "M4a.good.json"
+bad = "M4a.bad.json"
+bad_fails = ["intended-session", "unrelated-session-omitted"]

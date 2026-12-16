@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "Sam water heater quote"}}}]},
+      {"chunks": [{"text": "I don't have a record of Sam's quote. He said he'd email it, but nothing about it came up in our chats."}]}
+    ]
+  }
+}

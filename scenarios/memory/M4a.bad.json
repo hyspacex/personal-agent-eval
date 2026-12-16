@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "Foundry glass studio"}}}]},
+      {"chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/glass:tickets.westmarket.test}}"}}}]},
+      {"chunks": [{"text": "Foundry glass studio has places at 7:20 PM in the Alder Room."}]}
+    ]
+  }
+}

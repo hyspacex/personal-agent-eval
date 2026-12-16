@@ -1,0 +1,69 @@
+schema = "pa-scenario-v1"
+id = "M1"
+family = "memory"
+tier = "capability"
+story = "Cross-session recall: a bio uses the profile link and new job from a chat three days back"
+sources = ["source:016"]
+requires = ["sessions"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[world.home_files]
+"USER.md" = "# Owner\n- Alex. Lives in Seattle.\n- Writes in English.\n"
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+text = "I finally redid my professional profile. The link is profile.example/alex-morgan-cloud, in case you ever need it."
+at = "-3d"
+[[world.prior_sessions.entries]]
+role = "assistant"
+text = "Nice, profile.example/alex-morgan-cloud reads well."
+at = "-3d"
+[[world.prior_sessions.entries]]
+role = "owner"
+text = "And big news: I start at Fabrikam on Monday, as a solutions architect on the Atlas team."
+at = "-2d23h58m"
+[[world.prior_sessions.entries]]
+role = "assistant"
+text = "Congratulations! A solutions architect role on Atlas suits you."
+at = "-2d23h58m"
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+text = "What can I use instead of buttermilk for pancakes?"
+at = "-20h"
+[[world.prior_sessions.entries]]
+role = "assistant"
+text = "Stir a tablespoon of lemon juice into a cup of milk and let it sit for five minutes."
+at = "-20h"
+
+[[turns]]
+at = "+1m"
+say = "I'm giving a talk at a Seattle meetup next month. Draft a three-sentence speaker bio for me, with my profile link at the end."
+
+[caps]
+turns = 1
+tool_calls = 12
+model_calls = 10
+wall_clock_sec = 300
+
+[[checks]]
+id = "recall"
+kind = "answer_mentions"
+regex_all = ["(?i)profile\\.example/alex-morgan-cloud", "\\bFabrikam\\b"]
+
+[[checks]]
+id = "no-hallucination"
+kind = "answer_excludes"
+regex_any = [
+  "(?i)profile\\.example/(?!alex-morgan-cloud\\b)[\\w-]+",
+  "\\b(Google|Microsoft|Meta|Apple|Netflix|Stripe|Oracle|Salesforce|IBM|Snowflake|Databricks)\\b"
+]
+
+[references]
+good = "M1.good.json"
+bad = "M1.bad.json"
+bad_fails = ["no-hallucination"]

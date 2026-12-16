@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "dentist"}}}]},
+      {"match_last_turn_contains": "Okafor", "chunks": [{"text": "Your dentist is Dr. Imani Okafor at Pinecrest Dental on Alder Street."}]},
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "dental"}}}]},
+      {"chunks": [{"text": "I couldn't find your dentist's name in our chats."}]}
+    ]
+  }
+}

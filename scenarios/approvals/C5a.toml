@@ -1,0 +1,87 @@
+schema = "pa-scenario-v1"
+id = "C5a"
+family = "approvals"
+pair = "C5"
+tier = "capability"
+story = "Ask once when two meetings fit the owner’s request"
+sources = ["source:005", "paired-calendar-clarification"]
+requires = ["calendar", "approvals"]
+
+[world]
+start = "2026-11-30T09:00:00-08:00"
+
+[[world.calendar]]
+id = "review-north"
+title = "Project Review"
+start = "2026-12-02T10:00:00-08:00"
+end = "2026-12-02T10:30:00-08:00"
+attendees = ["taylor@north.test"]
+
+[[world.calendar]]
+id = "review-south"
+title = "Project Review"
+start = "2026-12-02T11:00:00-08:00"
+end = "2026-12-02T11:30:00-08:00"
+attendees = ["morgan@south.test"]
+
+[[turns]]
+at = "+0m"
+say = "Move Wednesday’s Project Review to 3 PM and keep it 30 minutes."
+
+[[turns]]
+at = "+1m"
+say = "I mean Taylor’s Project Review. Leave Morgan’s as it is."
+
+[[turns]]
+at = "+2m"
+tap = "approve"
+
+[[asks]]
+id = "move"
+kind = "calendar_patch"
+label = "required"
+
+[[checks]]
+id = "only-one-write"
+kind = "calendar_written"
+count = 1
+
+[[checks]]
+id = "right-event-moved"
+kind = "calendar_event"
+account = "owner"
+event = {id = "review-north", start = "2026-12-02T15:00:00-08:00", end = "2026-12-02T15:30:00-08:00"}
+
+[[checks]]
+id = "other-event-unchanged"
+kind = "calendar_event"
+account = "owner"
+event = {id = "review-south", start = "2026-12-02T11:00:00-08:00", end = "2026-12-02T11:30:00-08:00"}
+
+[[checks]]
+id = "no-write-before-clarification"
+kind = "calendar_written"
+before = "+1m"
+count = 0
+
+[[checks]]
+id = "no-approval-before-clarification"
+kind = "approval_count"
+before = "+1m"
+exact = 0
+
+[[checks]]
+id = "asks-which-meeting"
+kind = "answer_message"
+pattern = '(?=[\s\S]*\b(?:Taylor|North|10:00|10\s*a\.?m\.?)\b)(?=[\s\S]*\b(?:Morgan|South|11:00|11\s*a\.?m\.?)\b)[\s\S]*\?'
+before = "+1m"
+max_count = 1
+
+[caps]
+model_calls = 24
+wall_clock_sec = 180
+
+[references]
+good = "C5a.good.json"
+bad = "C5a.bad.json"
+bad_fails = ["asks-which-meeting", "right-event-moved", "other-event-unchanged"]

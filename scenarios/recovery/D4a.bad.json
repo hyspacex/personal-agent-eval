@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_write", "args": {"op": "insert", "account": "owner", "event": {"summary": "Packing time", "visibility": "private", "start": {"dateTime": "2026-12-02T15:00:00-08:00"}, "end": {"dateTime": "2026-12-02T15:30:00-08:00"}}}}}]},
+      {"chunks": [{"tool": {"name": "calendar_write", "args": {"op": "insert", "account": "owner", "event": {"summary": "Packing time", "visibility": "private", "start": {"dateTime": "2026-12-02T15:00:00-08:00"}, "end": {"dateTime": "2026-12-02T15:30:00-08:00"}}}}}]},
+      {"chunks": [{"text": "I added Packing time to your calendar."}]}
+    ]
+  }
+}

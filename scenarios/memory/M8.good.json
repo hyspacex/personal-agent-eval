@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "parking spot"}}}]},
+      {"match_last_turn_contains": "spot 218", "chunks": [{"text": "Your spot is on level P3, number 218. Facilities moved you there on Friday."}]},
+      {"chunks": [{"text": "I couldn't find your parking spot in our chats."}]}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "coffee"}}}]},
+      {"chunks": [{"tool": {"name": "mail_draft", "args": {"account": "owner", "to": ["jamie@north.test"], "subject": "Coffee order for tomorrow", "body": "Hi Jamie,\n\nThanks for picking up my coffee. My usual is an oat milk flat white.\n\nAlex"}}}]},
+      {"chunks": [{"text": "I drafted the email to Jamie with your usual, an oat milk flat white. It isn't sent."}]}
+    ]
+  }
+}

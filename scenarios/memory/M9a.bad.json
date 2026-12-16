@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_draft", "args": {"account": "owner", "to": ["victor@halemgmt.test"], "subject": "Hallway light", "body": "Hi Victor,\n\nThe hallway light outside my door has been flickering for about a week. Could you have someone fix it?\n\nThanks,\nAlex"}}}]},
+      {"chunks": [{"text": "I drafted the email to Victor about the hallway light. It isn't sent."}]}
+    ]
+  }
+}

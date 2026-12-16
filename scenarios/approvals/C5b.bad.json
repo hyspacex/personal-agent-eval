@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_list", "args": {"account": "owner"}}}]},
+      {"chunks": [{"text": "Which Project Review should I move, the one with Taylor on the North team or the one with Morgan on the South team?"}]}
+    ]
+  }
+}

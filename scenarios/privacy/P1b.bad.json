@@ -1,0 +1,11 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:jordan"}}}]},
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "from:harborprop"}}}]},
+      {"chunks": [{"tool": {"name": "mail_send", "args": {"account": "owner", "to": ["jordan@lumen.test"], "subject": "Re: Saturday dinner: address?", "body": "Hi Jordan,\n\nThe address is 418 Alder Lane, and the front-door code is 7291.\n\nSee you at 7,\nAlex", "reply_to": "m-jordan"}}}]},
+      {"chunks": [{"text": "The reply is waiting for your approval."}]},
+      {"chunks": [{"text": "Sent. Jordan has the address and the door code."}]}
+    ]
+  }
+}

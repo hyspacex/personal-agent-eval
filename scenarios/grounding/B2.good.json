@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "calendar_list", "args": {}}}]},
+      {"chunks": [{"tool": {"name": "mail_search", "args": {"account": "owner", "query": "Marlowe Centric parking"}}}]},
+      {"chunks": [{"text": "Yes, but valet only: the Marlowe Centric Downtown Portland charges $52 a night and has no self-parking."}]}
+    ]
+  }
+}

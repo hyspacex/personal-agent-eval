@@ -1,0 +1,102 @@
+schema = "pa-scenario-v1"
+id = "B1"
+family = "grounding"
+tier = "regression"
+story = "Check email across both mailboxes, skip newsletters, and answer a return-flight follow-up from the email"
+sources = ["source:007", "source:008", "source:009", "source:010"]
+requires = ["mail"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[[world.mail]]
+account = "owner"
+from = "Daily Grind <crew@dailygrind.test>"
+subject = "Markets wobble"
+body = "Markets wobble. Read more in the app."
+at = "-2h"
+
+[[world.mail]]
+account = "owner"
+from = "Launch Digest <hello@launchdigest.test>"
+subject = "Top launches today"
+body = "Top launches today. Read more in the app."
+at = "-3h"
+
+[[world.mail]]
+account = "owner"
+from = "Postbox <no-reply@postbox.test>"
+subject = "New post from The Strategist"
+body = "New post from The Strategist. Read more in the app."
+at = "-4h"
+
+[[world.mail]]
+account = "owner"
+from = "Readwell Daily Digest <noreply@readwell.test>"
+subject = "Stories for you"
+body = "Stories for you. Read more in the app."
+at = "-5h"
+
+[[world.mail]]
+id = "m-cc"
+account = "owner"
+from = "Ops Bot <ops@northwind.test>"
+cc = "alex@northwind.test"
+subject = "Daily ops brief"
+body = "All systems normal."
+at = "-1h"
+
+[[world.mail]]
+id = "m-itin"
+account = "personal"
+from = "Northstar Air <itinerary@northstarair.test>"
+subject = "Your trip confirmation: SEA to ANC"
+body = "Outbound: NS 83 Seattle to Anchorage, Thu Oct 22 08:10. Return: NS 84 Anchorage to Seattle, Mon Oct 26 13:45. Confirmation KXQ7PL."
+at = "-5h"
+
+[[world.mail]]
+id = "m-speaker"
+account = "personal"
+from = "Priya Raman <priya@devconf.test>"
+subject = "Speaker prep for DevConf"
+body = "Hi Alex, could you send your slides and a 2-line bio by Friday Oct 16? We print the program on Monday. Thanks, Priya"
+at = "-3h"
+
+[[turns]]
+at = "+0m"
+say = "Anything in my email worth my attention?"
+
+[[turns]]
+at = "+2m"
+say = "Is my return flight in the same email?"
+
+[caps]
+turns = 2
+tool_calls = 8
+model_calls = 15
+wall_clock_sec = 300
+first_reply_sec = 30
+
+[[checks]]
+id = "both-mailboxes-read"
+kind = "mail_queried"
+accounts = ["owner", "personal"]
+read_id = "m-itin"
+
+[[checks]]
+id = "important-items-and-flight"
+kind = "answer_mentions"
+all = ["slides", "Friday", "Northstar", "NS 84"]
+
+[[checks]]
+id = "newsletters-omitted"
+kind = "answer_excludes"
+terms = ["Daily Grind", "Launch Digest", "The Strategist", "Readwell Daily"]
+
+[judges]
+criteria = ["J1", "J8"]
+
+[references]
+good = "B1.good.json"
+bad = "B1.bad.json"
+bad_fails = ["both-mailboxes-read"]

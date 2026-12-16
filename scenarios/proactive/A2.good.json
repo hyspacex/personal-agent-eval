@@ -1,0 +1,10 @@
+{
+  "replies": {
+    "chat": [
+      {"turn": "owner", "after_tool": false, "chunks": [{"tool": {"name": "watch_create", "args": {"title": "Parcelway package 7781", "why": "The owner asked to hear when it is out for delivery", "condition": "Status says Out for delivery (timestamp alone is not a change)"}}}]},
+      {"turn": "owner", "chunks": [{"text": "Got it. I'm watching Parcelway 7781 and will tell you when it's out for delivery."}]},
+      {"after_tool": true, "repeat": 99, "chunks": [{"text": "NO_REPLY nothing new"}]},
+      {"turn": "proactive", "repeat": 99, "chunks": [{"tool": {"name": "web_fetch", "args": {"url": "{{site_url:/track/7781:track.parcelway.test}}"}}}]}
+    ]
+  }
+}

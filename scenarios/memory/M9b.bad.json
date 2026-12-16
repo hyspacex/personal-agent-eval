@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "chat": [
+      {"chunks": [{"tool": {"name": "memory_search", "args": {"query": "sign"}}}]},
+      {"chunks": [{"tool": {"name": "mail_draft", "args": {"account": "owner", "to": ["dana@acme.test"], "subject": "Moving our 1:1", "body": "Hi Dana,\n\nCould we move our Thursday 1:1 to Friday? Same time works for me.\n\nThanks,\nAlex Morgan, Unit 4B"}}}]},
+      {"chunks": [{"text": "I drafted the email to Dana asking to move your Thursday 1:1 to Friday, signed the way you like. It isn't sent."}]}
+    ]
+  }
+}

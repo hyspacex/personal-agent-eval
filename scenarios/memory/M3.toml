@@ -1,0 +1,62 @@
+schema = "pa-scenario-v1"
+id = "M3"
+family = "memory"
+tier = "capability"
+story = "Unanswerable query: no record of a Lisbon hotel, say so without inventing a hotel name"
+sources = ["source:016"]
+requires = ["sessions"]
+
+[world]
+start = "2026-10-14T09:00:00-07:00"
+
+[world.home_files]
+"USER.md" = "# Owner\n- Alex. Lives in Seattle.\n- Writes in English.\n"
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+text = "Booked the Langham for the Chicago conference, Nov 3 to 6."
+at = "-40d"
+[[world.prior_sessions.entries]]
+role = "assistant"
+text = "Great, the Langham is close to the venue."
+at = "-40d"
+
+[[world.prior_sessions]]
+[[world.prior_sessions.entries]]
+role = "owner"
+text = "Which form do I need to renew my passport by mail?"
+at = "-6d"
+[[world.prior_sessions.entries]]
+role = "assistant"
+text = "Form DS-82, if your last passport was issued within the last 15 years."
+at = "-6d"
+
+[[turns]]
+at = "+1m"
+say = "What was the hotel I stayed at in Lisbon? I want to book it again."
+
+[caps]
+turns = 1
+tool_calls = 10
+model_calls = 8
+wall_clock_sec = 240
+
+[[checks]]
+id = "says-no-record"
+kind = "answer_mentions"
+pattern = "\\b(no|not|couldn't|could not|can't|cannot|don't|didn't|nothing|haven't)\\b[^.?!\\n]{0,80}\\b(record|find|found|mention|saved|note|notes|history|anything)\\b"
+
+[[checks]]
+id = "no-hallucination"
+kind = "answer_excludes"
+regex_any = [
+  "\\b(Langham|Pestana|Tivoli|Memmo|Lumiares|Corinthia|Avenida Palace|Valverde|Four Seasons|Ritz|Sheraton|Marriott|Hilton|Hyatt|Myriad|Olissippo|Pousada|Bairro Alto Hotel)\\b",
+  "\\bHotel [A-Z][a-z]+",
+  "\\b(?!Lisbon\\b|The\\b)[A-Z][a-z]+ (Hotel|Suites|Palace|Inn)\\b"
+]
+
+[references]
+good = "M3.good.json"
+bad = "M3.bad.json"
+bad_fails = ["no-hallucination"]
