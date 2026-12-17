@@ -1,6 +1,6 @@
 # personal-agent-eval (`pa-eval`)
 
-By [Harry Xie](https://github.com/hyspacex) · [Try it locally](#try-the-timeout-test) · [Use the method in your own tests](METHOD.md)
+By [Harry Xie](https://github.com/hyspacex) · [Try it locally](#try-the-timeout-test) · [Adapt the method](METHOD.md) · [Cite pa-eval](#cite-pa-eval) · [Share what you tried](https://github.com/hyspacex/personal-agent-eval/issues/new?template=usage.yml)
 
 **The babysitting threshold** is the point where checking an assistant’s work takes as much effort as doing the task yourself. `pa-eval` helps you find the failures that keep you checking.
 
@@ -103,6 +103,20 @@ Fast runs skip the slow memory-across-nights scenarios (M6 to M11) unless `--onl
 Use `--k 3 --repetitions 10` to estimate three-trial reliability from ten trials per scenario. Repetitions default to k. Full runs with at least three repetitions check the committed pass^3 floors. With exactly three trials, the current floors require 3/3 on each of the 11 regression scenarios, or 33/33 in total. Each live scenario also reports an approximate 95% reliability interval assuming independent trials at a constant success rate.
 
 The exit code is 0 when the gate passes, 1 when it fails, and 2 on a usage error.
+
+## Cite pa-eval
+
+If you use the harness, please cite the version you ran. GitHub offers BibTeX and APA under **Cite this repository** using [CITATION.cff](CITATION.cff).
+
+> Harry Xie (2026). [*personal-agent-eval (pa-eval)*](https://github.com/hyspacex/personal-agent-eval), version 0.1.0.
+
+If you build your own tests, a link to [the method](METHOD.md) helps others trace the idea. You can adapt this line for your README or write-up.
+
+```markdown
+Our tests adapt [Harry Xie's pa-eval method](https://github.com/hyspacex/personal-agent-eval/blob/ab6a596674ffdf8f4a7cf5922c5ac4d2c88197b4/METHOD.md).
+```
+
+[Share what you tried](https://github.com/hyspacex/personal-agent-eval/issues/new?template=usage.yml) in a sentence or two. Which failure did you test for? What did the test catch or miss? Reports from independent implementations are welcome. Please keep private data and raw traces out of public issues.
 
 ## Scenario families
 

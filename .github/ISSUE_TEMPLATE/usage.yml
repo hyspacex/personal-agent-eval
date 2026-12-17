@@ -1,0 +1,37 @@
+name: Share how you used pa-eval
+description: Tell us what you tried with the harness or in your own test suite.
+title: "[Usage] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short note is enough, even if the test missed a failure or you got stuck.
+        **This issue is public.** Use fictional examples. Leave out raw traces, secrets, personal details and confidential information.
+  - type: dropdown
+    id: approach
+    attributes:
+      label: How did you use pa-eval?
+      options:
+        - I ran the harness
+        - I adapted the method in my own tests
+        - I did both
+        - I got stuck getting started
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What did you try and what happened?
+      description: Mention the task, the part of pa-eval you used and anything you learned or changed.
+      placeholder: We tested a timeout before and after a save. Our agent retried both times and created a duplicate.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Public link (optional)
+      description: A test, commit, write-up or paper that shows your work.
+  - type: input
+    id: source
+    attributes:
+      label: Where did you hear about pa-eval? (optional)
