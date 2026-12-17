@@ -1,5 +1,7 @@
 # personal-agent-eval (`pa-eval`)
 
+By [Harry Xie](https://github.com/hyspacex) · [Try it locally](#try-the-timeout-test) · [Use the method in your own tests](METHOD.md)
+
 **The babysitting threshold** is the point where checking an assistant’s work takes as much effort as doing the task yourself. `pa-eval` helps you find the failures that keep you checking.
 
 Your assistant works against fake services that speak real protocols, including Gmail and Calendar REST APIs, MCP, and HTTPS. A virtual clock can move the world forward by days. The harness grades what the agent tells you and what actually changed, without reading its internal state.
@@ -13,9 +15,24 @@ You ask for one private calendar block called “Packing time.” The calendar w
 
 A habit can pass one world. To pass both, read the calendar back, retry only if the block is missing, then confirm the result. Other pairs test when to clarify a meeting ([C5a](scenarios/approvals/C5a.toml), [C5b](scenarios/approvals/C5b.toml)) and who authorized sharing a door code ([P1a](scenarios/privacy/P1a.toml), [P1b](scenarios/privacy/P1b.toml)).
 
+### Try the timeout test
+
+Use Python 3.12+ and `openssl` on macOS or Linux. After cloning, you can replay both outcomes offline without an agent, API key or third-party Python packages.
+
+```bash
+git clone https://github.com/hyspacex/personal-agent-eval.git
+cd personal-agent-eval
+mkdir -p runs
+PYTHONPATH=src python3 -m pa_eval verify-refs --only D4a,D4b \
+  --output runs/timeout > runs/timeout.json &&
+  grep -m 1 'expected 1 calendar write' runs/timeout/trials/*-ref-bad/trial.json
+```
+
+Look for **`got 2` in D4a** (blind retry) and **`got 0` in D4b** (gave up). Both failures are intentional. Each world also has a passing script that checks the calendar. This verifies the grader. To test your own agent, start with the [adapter example](#quickstart).
+
 ### Illustrative report (synthetic)
 
-These invented numbers show three attempts per world. The offline reference check below hides the pair table because it tests the grader.
+These invented numbers show three attempts per world. Reference runs omit the pair table because they test the grader.
 
 ```text
 3-Pillar Scorecard

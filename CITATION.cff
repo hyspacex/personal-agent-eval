@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use pa-eval or adapt its evaluation method, please cite this project."
+type: software
+title: "personal-agent-eval (pa-eval)"
+authors:
+  - given-names: Harry
+    family-names: Xie
+version: "0.1.0"
+date-released: 2026-12-16
+license: Apache-2.0
+repository-code: "https://github.com/hyspacex/personal-agent-eval"
+url: "https://github.com/hyspacex/personal-agent-eval"
